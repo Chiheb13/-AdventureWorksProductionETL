@@ -1,0 +1,174 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/9/2026 11:26:33 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-KKOLMDG"
+  DTS:CreatorName="DESKTOP-KKOLMDG\chiheb"
+  DTS:DTSID="{6E947B15-2739-4DCC-A4E1-7838FBB245F3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{51BAF8BD-0DC0-4487-90FA-BEB9ABB3630E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ADO_AdventureWorks2014]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}"
+      DTS:ObjectName="ADO_AdventureWorks2014">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AdventureWorks2014;Integrated Security=True;Application Name=SSIS-Package-{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}DESKTOP-KKOLMDG.AdventureWorks20141;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ADO_AWProdWarehouse]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{5C81210F-1ACD-484E-A12E-3E6003201FAD}"
+      DTS:ObjectName="ADO_AWProdWarehouse">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AWProdWarehouse;Integrated Security=True;Application Name=SSIS-Package-{5C81210F-1ACD-484E-A12E-3E6003201FAD}DESKTOP-KKOLMDG.AWProdWarehouse1;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AdventureWorks2014]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F76283C1-9442-4387-BAF4-54DD9F350A04}"
+      DTS:ObjectName="DESKTOP-KKOLMDG.AdventureWorks2014">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AdventureWorks2014;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdStaging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{B6C41E83-2D4D-44BB-92FE-0F60A615E5DE}"
+      DTS:ObjectName="DESKTOP-KKOLMDG.AWProdStaging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AWProdStaging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3733C235-D23F-47C8-8CFE-490E0A6F1FEA}"
+      DTS:ObjectName="DESKTOP-KKOLMDG.AWProdWarehouse">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AWProdWarehouse;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ProductionProfile.xml]"
+      DTS:CreationName="FILE"
+      DTS:DTSID="{B0F277C1-88A9-4064-974C-FA932AE6FF78}"
+      DTS:ObjectName="ProductionProfile.xml">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:FileUsageType="1"
+          DTS:ConnectionString="C:\profiles\ProductionProfile.xml" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Profiling Task"
+      DTS:CreationName="Microsoft.DataProfilingTask"
+      DTS:Description="Data Profiling Task"
+      DTS:DTSID="{5A8171A2-592B-4BBD-9C06-56C8E8E25EF4}"
+      DTS:ExecutableType="Microsoft.DataProfilingTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Profiling Task"
+      DTS:TaskContact="Data Profiling Task; Microsoft Corporation; SQL Server 2016; (c) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <DataProfilingTaskData
+          Destination="ProductionProfile.xml"
+          OverwriteDestination="True">
+          <ProfileInput><![CDATA[<?xml version="1.0" encoding="utf-16"?>
+<DataProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources />
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="WorkOrderRouting" />
+        <Column IsWildCard="false" ColumnName="LocationID" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnStatisticsProfileRequest ID="StatisticsReqStockedQty">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="WorkOrder" />
+        <Column IsWildCard="false" ColumnName="StockedQty" />
+      </ColumnStatisticsProfileRequest>
+      <ColumnStatisticsProfileRequest ID="StatisticsReqScrapeprdQuantity">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="WorkOrder" />
+        <Column IsWildCard="false" ColumnName="ScrappedQty" />
+      </ColumnStatisticsProfileRequest>
+      <CandidateKeyProfileRequest ID="KeyReqUniqueWorkorder">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="WorkOrder" />
+        <KeyColumns>
+          <Column IsWildCard="false" ColumnName="WorkOrderID" />
+        </KeyColumns>
+        <ThresholdSetting>Specified</ThresholdSetting>
+        <KeyStrengthThreshold>0.95</KeyStrengthThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </CandidateKeyProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="TransactionHistory" />
+        <Column IsWildCard="false" ColumnName="TransactionType" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnNullRatioProfileRequest ID="NullRatioReqActualcost">
+        <DataSourceID>{6728026A-8CC0-4AFD-A76F-8A03338B5ACC}</DataSourceID>
+        <Table Schema="Production" Table="TransactionHistory" />
+        <Column IsWildCard="false" ColumnName="ActualCost" />
+      </ColumnNullRatioProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles />
+  </DataProfileOutput>
+</DataProfile>]]></ProfileInput>
+        </DataProfilingTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168,42"
+          Id="Package\Data Profiling Task"
+          TopLeft="178,95" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

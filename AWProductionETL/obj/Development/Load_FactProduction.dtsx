@@ -1,0 +1,3004 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/11/2026 12:58:06 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-KKOLMDG"
+  DTS:CreatorName="DESKTOP-KKOLMDG\chiheb"
+  DTS:DTSID="{6A33914B-78DF-439F-BE97-8499052438FC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="13.0.2165.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Load_FactProduction"
+  DTS:PackageType="5"
+  DTS:VersionBuild="47"
+  DTS:VersionGUID="{7B78FFE4-600E-4382-BC03-32C96F83C79E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdStaging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C1518A94-0E14-4FD9-9DAE-0AFA462660F4}"
+      DTS:ObjectName="DESKTOP-KKOLMDG.AWProdStaging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AWProdStaging;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{97098498-2996-476E-9EE2-E675F363F1AD}"
+      DTS:ObjectName="DESKTOP-KKOLMDG.AWProdWarehouse">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-KKOLMDG;Initial Catalog=AWProdWarehouse;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{813F33D7-78C1-4BB3-A032-D5454E4460E8}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\ETLprojet\Orphaned\Orphaned_FactProduction_product.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WorkOrderID"
+              DTS:DTSID="{9D307DB3-A80C-46E2-87F7-C50D5705A93A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{7C7C29F7-D26A-44BD-9A23-D4EB95415D90}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{02C8198F-9F31-43BD-8AB6-6D93B1A06E58}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScrappedQty"
+              DTS:DTSID="{128251B9-C51B-43F5-8515-4DF47AA03331}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartDate"
+              DTS:DTSID="{5A143E7C-C325-4C93-B65F-AEC6B3877AD7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndDate"
+              DTS:DTSID="{3BB50A5F-2EEC-457A-A4B0-BCACC9CE6509}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DueDate"
+              DTS:DTSID="{9C614C28-2271-460D-A9A2-4183F1A51011}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LocationID"
+              DTS:DTSID="{46FCF95D-D859-4E52-8411-DEB2E6FFA0A2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionType"
+              DTS:DTSID="{3F7D5EA5-8BCD-4B44-A9CA-8C7D5B60C5CC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ExtendedCost"
+              DTS:DTSID="{81397362-9DF5-4A73-9318-9A52104E09F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitCost"
+              DTS:DTSID="{F6D1876A-DD60-44F4-BB8D-4EAAC34D158A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OLE DB Source.DurationDays"
+              DTS:DTSID="{CA47B562-12E6-47C8-B441-A0395B42EF34}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OLE DB Source.IsDelayed"
+              DTS:DTSID="{5B9D56F1-AB54-4619-93A0-FDB7F828B736}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateKey"
+              DTS:DTSID="{521598E3-8152-401C-9B93-EBE6C77498A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Derived Column.DurationDays"
+              DTS:DTSID="{76641B31-D76E-47B4-B21C-40E5A8E3EB06}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Derived Column.IsDelayed"
+              DTS:DTSID="{E678868A-3950-439C-A2A1-0703C0FFB2B3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActualCost"
+              DTS:DTSID="{F98F43B5-2EEB-47E1-AD1D-EB3A68FC5FB7}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 1]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{B290A477-5C8E-4926-85E2-1A6ECB4BEA5D}"
+      DTS:ObjectName="Flat File Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\ETLprojet\Orphaned\Orphaned_FactProduction_Type.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WorkOrderID"
+              DTS:DTSID="{D987AE70-66FB-4877-8FEE-37D27D9179FF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{0D66874B-13B9-4226-BEC8-23DAB310B56F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{0F6B5CDD-27F6-41B2-80D7-459A7F2E280B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScrappedQty"
+              DTS:DTSID="{947D7615-B71E-4FE1-B3B7-AFE379939E8D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartDate"
+              DTS:DTSID="{8D0FBCC2-625F-4820-A01F-C97B775E8C74}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndDate"
+              DTS:DTSID="{0368709A-F51E-47E1-B79B-7CC4095D43C2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DueDate"
+              DTS:DTSID="{63C4F900-0278-4CC2-B836-2336EDAA4E59}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LocationID"
+              DTS:DTSID="{8366C4BA-B938-4387-AF02-A06872151CFC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionType"
+              DTS:DTSID="{845F98E8-879E-46F5-8F89-93522396B1F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActualCost"
+              DTS:DTSID="{69045E67-7D1A-43B8-A3C5-EB2FE1D12A37}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateKey"
+              DTS:DTSID="{5F2BCC76-C7C2-403E-9613-EC35866A8F9E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DurationDays"
+              DTS:DTSID="{377EE8CC-3F38-4C71-9DF8-C7330908E17B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsDelayed"
+              DTS:DTSID="{3E09061F-A9FD-4BC0-9A56-7E573972683E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductKey"
+              DTS:DTSID="{21F2693C-8754-4033-AE38-34810F48BA53}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitCost"
+              DTS:DTSID="{B9E280A7-5BF8-426F-8DB0-309C6214E428}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 2]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{97735C7D-C519-453D-A01B-233D39D12B74}"
+      DTS:ObjectName="Flat File Connection Manager 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\ETLprojet\Orphaned\Orphaned_FactProduction_Location.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WorkOrderID"
+              DTS:DTSID="{D26841F8-7086-4DA6-A8A3-175E8A9D4CCE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{5B581FA2-4140-4E9D-9BCB-CB6AEAA61E13}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{594D69E2-30A2-41A9-9AB6-015762483019}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScrappedQty"
+              DTS:DTSID="{30CE1AFD-03A0-440F-8C45-4F04AA2607B5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartDate"
+              DTS:DTSID="{96FC28CF-9C7F-4E1D-9202-A9D486B31DBD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndDate"
+              DTS:DTSID="{C3A594DB-C7B5-4E5A-84F4-CD04F99F56EB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DueDate"
+              DTS:DTSID="{7CADE66E-CF2B-492E-BA62-808629F4BF52}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LocationID"
+              DTS:DTSID="{3ED328F5-EE6F-4713-866F-0B62ABD16E62}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionType"
+              DTS:DTSID="{A7D1790F-3ED6-4F76-9583-2986E143314B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ExtendedCost"
+              DTS:DTSID="{E7303CB5-97C2-4DC5-8A6E-48BFB2EE771E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitCost"
+              DTS:DTSID="{12BD6C43-0D80-44B0-949F-D5A8724C25E0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OLE DB Source.DurationDays"
+              DTS:DTSID="{5748B217-504F-480E-96CC-7FCF56ED9868}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OLE DB Source.IsDelayed"
+              DTS:DTSID="{75DEB8A7-AA34-4EE9-A321-2DF796A261E5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateKey"
+              DTS:DTSID="{09AD1858-3747-4CDD-A9D6-F09FC214863E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Derived Column.DurationDays"
+              DTS:DTSID="{21F5EEDF-44F7-4775-A897-14BA2DDF52F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Derived Column.IsDelayed"
+              DTS:DTSID="{52520232-FD7B-4E33-9EBF-CE8D47843D2D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductKey"
+              DTS:DTSID="{8F2AD8AD-BBB0-46CB-9E37-CD5E4D32817D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionTypeKey"
+              DTS:DTSID="{BF6B4B2C-2D5D-44E2-8FDD-9E98A794EA4C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActualCost"
+              DTS:DTSID="{E2350C13-2D7D-4FCA-BA24-97920B50BCCB}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 3]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{A97CC94D-EEA1-4E42-8008-C9406357C99A}"
+      DTS:ObjectName="Flat File Connection Manager 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\ETLprojet\Orphaned\Orphaned_FactProduction_Location.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WorkOrderID"
+              DTS:DTSID="{295B0590-2989-491A-BFF2-83963D8DC8BB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{C136E511-F8E4-4742-BD77-8B44410DF136}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{B4023297-F330-4121-A73D-B268588312E8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScrappedQty"
+              DTS:DTSID="{1FBEDFA3-2DBE-4511-8321-7055D8F86BE6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartDate"
+              DTS:DTSID="{65B8AD47-1C6D-45EB-AFDC-BCF5B2FBE576}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndDate"
+              DTS:DTSID="{3FA154A8-19D0-44AB-9ED0-A5ABF6CC5922}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DueDate"
+              DTS:DTSID="{FF36CD38-1C4A-48C5-B1AD-4CCFBDE5A1AD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LocationID"
+              DTS:DTSID="{8A0A551E-BD3C-4510-87E8-F73ADAEE3003}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionType"
+              DTS:DTSID="{D48CFCAE-041A-4016-B891-B316F0025645}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActualCost"
+              DTS:DTSID="{75C4E769-234F-432D-BE82-4907D3034E56}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OLE DB Source_staging.DateKey"
+              DTS:DTSID="{7C93CB7D-F18F-47F5-A1B7-64ACEEF4F741}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Derived Column.DateKey"
+              DTS:DTSID="{65EABDDF-3068-4485-97DC-47FE3A56A6BA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DurationDays"
+              DTS:DTSID="{EF4AE208-A46B-4694-A6C8-6C241908EBD9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsDelayed"
+              DTS:DTSID="{92D14F2F-D6AA-46CD-8D5B-B870C779F065}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductKey"
+              DTS:DTSID="{A037B699-9F5F-4B20-B5D4-D5D86884BBB1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionTypeKey"
+              DTS:DTSID="{CC2202F2-01FD-4C2B-97B9-78157264F5FD}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager 4]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{EF044010-1AC8-4812-8AB4-2F1C4F36345F}"
+      DTS:ObjectName="Flat File Connection Manager 4">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\ETLprojet\Orphaned\Orphaned_FactProduction_product.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WorkOrderID"
+              DTS:DTSID="{10AEC30E-4086-4E6C-9545-B8C1283D78D3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{20B80F7E-C43B-4EA6-8DC8-04DFDC9C8220}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{F0BE85BF-216F-457F-9DC6-53E168194BA0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScrappedQty"
+              DTS:DTSID="{8242B3F0-BA56-4C32-95C9-91C9FF6E0DEE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartDate"
+              DTS:DTSID="{D31AA5DA-4408-4965-A929-77AF45B515D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="EndDate"
+              DTS:DTSID="{5E4A2534-E7EB-4712-8ECD-2BA576431F04}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DueDate"
+              DTS:DTSID="{6F6FA3BB-D352-4F8C-97EF-6B5E0BE18003}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LocationID"
+              DTS:DTSID="{66C8491D-7C81-4E76-BC16-14856DB37198}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="1"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TransactionType"
+              DTS:DTSID="{AE8CFB2E-68FF-405C-B6AF-4CE7B833F19D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ActualCost"
+              DTS:DTSID="{33BB7358-AD48-4350-AA29-CC182277FCF6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DateKey"
+              DTS:DTSID="{AA759A30-1427-4AAB-9CFF-7F734BD2AC21}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DurationDays"
+              DTS:DTSID="{FD979C68-EB4C-46C9-AFDB-EEEE27439FF9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="IsDelayed"
+              DTS:DTSID="{F7B169C9-7586-438B-9097-54F0A37F0F66}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="6"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitCost"
+              DTS:DTSID="{F4F76E9A-3F12-43F8-B4C8-5904BBFE069B}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Load_FactProduction"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{96ED2F98-A972-4D82-9A9D-5B779615A069}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Load_FactProduction"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Load_FactProduction\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input].Columns[StartDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="StartDate"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input].Columns[EndDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="EndDate"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input].Columns[DueDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DueDate"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)([YEAR](#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]}) * 10000 + [MONTH](#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]}) * 100 + [DAY](#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)(YEAR(StartDate) * 10000 + MONTH(StartDate) * 100 + DAY(StartDate))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DurationDays]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DurationDays]"
+                      name="DurationDays"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[DATEDIFF]("day",#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]},#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">DATEDIFF("day",StartDate,EndDate)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[IsDelayed]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[IsDelayed]"
+                      name="IsDelayed"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]} &gt; #{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]}) ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(EndDate &gt; DueDate) ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\Lookup location"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup location"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimLocation]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimLocation]) [refTable]
+where [refTable].[LocationBusinessKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="LocationKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="LocationBusinessKey" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CostRate" dataType="DT_CY" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Availability" dataType="DT_NUMERIC" length="0" precision="8" scale="2" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\Lookup location.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input].Columns[LocationID]"
+                      cachedDataType="i2"
+                      cachedName="LocationID"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">LocationBusinessKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Match Output].Columns[LocationKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Match Output].Columns[LocationKey]"
+                      name="LocationKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">LocationKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\Lookup product"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup product"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimProduct]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimProduct]) [refTable]
+where [refTable].[ProductBusinessKey] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProductKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProductBusinessKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProductNumber" dataType="DT_WSTR" length="25" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="MakeFlag" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FinishedGoodsFlag" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\Lookup product.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input].Columns[ProductID]"
+                      cachedDataType="i4"
+                      cachedName="ProductID"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">ProductBusinessKey</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output].Columns[ProductKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output].Columns[ProductKey]"
+                      name="ProductKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">ProductKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\Lookup transation type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup transation type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[DimTransactionType]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[DimTransactionType]) [refTable]
+where [refTable].[TransactionCode] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="TransactionTypeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="TransactionCode" dataType="DT_WSTR" length="1" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Description" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Load_FactProduction\288:invalid};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\Lookup transation type.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input].Columns[TransactionType]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="TransactionType"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">TransactionCode</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Match Output].Columns[TransactionTypeKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Match Output].Columns[TransactionTypeKey]"
+                      name="TransactionTypeKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">TransactionTypeKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination_fact"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactProduction]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdWarehouse]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[WorkOrderID]"
+                      cachedDataType="i4"
+                      cachedName="WorkOrderID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[WorkOrderID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[OrderQty]"
+                      cachedDataType="i4"
+                      cachedName="OrderQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[ScrappedQty]"
+                      cachedDataType="i4"
+                      cachedName="ScrappedQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ScrappedQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[ActualCost]"
+                      cachedDataType="cy"
+                      cachedName="ActualCost"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ActualCost]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[DurationDays]"
+                      cachedDataType="i4"
+                      cachedName="DurationDays"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[DurationDays]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DurationDays]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[IsDelayed]"
+                      cachedDataType="i4"
+                      cachedName="IsDelayed"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[IsDelayed]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[IsDelayed]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[ProductKey]"
+                      cachedDataType="i4"
+                      cachedName="ProductKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output].Columns[ProductKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[TransactionTypeKey]"
+                      cachedDataType="i4"
+                      cachedName="TransactionTypeKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[TransactionTypeKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Match Output].Columns[TransactionTypeKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[LocationKey]"
+                      cachedDataType="i4"
+                      cachedName="LocationKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Match Output].Columns[LocationKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DateKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[FactProductionID]"
+                      dataType="i8"
+                      name="FactProductionID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[LocationKey]"
+                      dataType="i4"
+                      name="LocationKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[TransactionTypeKey]"
+                      dataType="i4"
+                      name="TransactionTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[WorkOrderID]"
+                      dataType="i4"
+                      name="WorkOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ScrappedQty]"
+                      dataType="i4"
+                      name="ScrappedQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[ActualCost]"
+                      dataType="cy"
+                      name="ActualCost" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[DurationDays]"
+                      dataType="i4"
+                      name="DurationDays" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input].ExternalColumns[IsDelayed]"
+                      dataType="bool"
+                      name="IsDelayed" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\OLE DB Source_staging"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source_staging"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">;WITH RoutingOne AS (
+    SELECT WorkOrderID, LocationID
+    FROM (
+        SELECT
+            wor.WorkOrderID,
+            wor.LocationID,
+            ROW_NUMBER() OVER (PARTITION BY wor.WorkOrderID ORDER BY wor.OperationSequence) AS rn
+        FROM dbo.stg_WorkOrderRouting wor
+    ) x
+    WHERE rn = 1
+),
+THAgg AS (
+    SELECT
+        th.ReferenceOrderID AS WorkOrderID,
+        LTRIM(RTRIM(th.TransactionType)) AS TransactionType,
+        SUM(ISNULL(th.ActualCost,0)) AS ActualCost
+    FROM dbo.stg_TransactionHistory th
+    WHERE th.ReferenceOrderID IS NOT NULL
+      AND LTRIM(RTRIM(th.TransactionType)) IN ('W','S')   -- ✅ Production only
+    GROUP BY th.ReferenceOrderID, LTRIM(RTRIM(th.TransactionType))
+)
+SELECT
+    wo.WorkOrderID,
+    wo.ProductID,
+    wo.OrderQty,
+    wo.ScrappedQty,
+    wo.StartDate,
+    wo.EndDate,
+    wo.DueDate,
+    r.LocationID,
+    tha.TransactionType,
+    tha.ActualCost,
+    CONVERT(INT, CONVERT(CHAR(8), wo.StartDate, 112)) AS DateKey
+FROM dbo.stg_WorkOrder wo
+LEFT JOIN RoutingOne r ON r.WorkOrderID = wo.WorkOrderID
+INNER JOIN THAgg tha ON tha.WorkOrderID = wo.WorkOrderID;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdStaging]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-KKOLMDG.AWProdStaging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[WorkOrderID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]"
+                      name="WorkOrderID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]"
+                      name="OrderQty"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ScrappedQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]"
+                      name="ScrappedQty"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[StartDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]"
+                      name="StartDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[EndDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]"
+                      name="EndDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[DueDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]"
+                      name="DueDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[LocationID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]"
+                      name="LocationID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DateKey]"
+                      name="DateKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[TransactionType]"
+                      length="1"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]"
+                      name="TransactionType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]"
+                      dataType="cy"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ActualCost]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]"
+                      name="ActualCost"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[WorkOrderID]"
+                      dataType="i4"
+                      name="WorkOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ScrappedQty]"
+                      dataType="i4"
+                      name="ScrappedQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[StartDate]"
+                      dataType="dbTimeStamp"
+                      name="StartDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[EndDate]"
+                      dataType="dbTimeStamp"
+                      name="EndDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[DueDate]"
+                      dataType="dbTimeStamp"
+                      name="DueDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[LocationID]"
+                      dataType="i2"
+                      name="LocationID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="1"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].ExternalColumns[ActualCost]"
+                      dataType="cy"
+                      name="ActualCost" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[WorkOrderID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[WorkOrderID]"
+                      name="WorkOrderID" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[OrderQty]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[OrderQty]"
+                      name="OrderQty" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ScrappedQty]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ScrappedQty]"
+                      name="ScrappedQty" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[StartDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[StartDate]"
+                      name="StartDate" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[EndDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[EndDate]"
+                      name="EndDate" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[DueDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[DueDate]"
+                      name="DueDate" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[LocationID]"
+                      dataType="i2"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[LocationID]"
+                      name="LocationID" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[TransactionType]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[TransactionType]"
+                      name="TransactionType" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ActualCost]"
+                      dataType="cy"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ActualCost]"
+                      name="ActualCost" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[DateKey]"
+                      name="DateKey" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1036"
+              name="orphaned_factproduction_location">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager 3]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager 3]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[WorkOrderID]"
+                      cachedDataType="i4"
+                      cachedName="WorkOrderID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[ProductID]"
+                      cachedDataType="i4"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[OrderQty]"
+                      cachedDataType="i4"
+                      cachedName="OrderQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[ScrappedQty]"
+                      cachedDataType="i4"
+                      cachedName="ScrappedQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[StartDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="StartDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[EndDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="EndDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[DueDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DueDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[LocationID]"
+                      cachedDataType="i2"
+                      cachedName="LocationID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[TransactionType]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="TransactionType"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].Columns[ActualCost]"
+                      cachedDataType="cy"
+                      cachedName="ActualCost"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      dataType="i4"
+                      name="WorkOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      dataType="i4"
+                      name="ScrappedQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      dataType="dbTimeStamp"
+                      name="StartDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      dataType="dbTimeStamp"
+                      name="EndDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      dataType="dbTimeStamp"
+                      name="DueDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      dataType="i2"
+                      name="LocationID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="1"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      dataType="cy"
+                      name="ActualCost" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[TransactionTypeKey]"
+                      dataType="i4"
+                      name="TransactionTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[DurationDays]"
+                      dataType="i4"
+                      name="DurationDays" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[IsDelayed]"
+                      dataType="i4"
+                      name="IsDelayed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[OLE DB Source_staging.DateKey]"
+                      dataType="i4"
+                      name="OLE DB Source_staging.DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input].ExternalColumns[Derived Column.DateKey]"
+                      dataType="i4"
+                      name="Derived Column.DateKey" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1036"
+              name="orphaned_factproduction_product">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager 4]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager 4]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[WorkOrderID]"
+                      cachedDataType="i4"
+                      cachedName="WorkOrderID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[ProductID]"
+                      cachedDataType="i4"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[OrderQty]"
+                      cachedDataType="i4"
+                      cachedName="OrderQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[ScrappedQty]"
+                      cachedDataType="i4"
+                      cachedName="ScrappedQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[StartDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="StartDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[EndDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="EndDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[DueDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DueDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[LocationID]"
+                      cachedDataType="i2"
+                      cachedName="LocationID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[TransactionType]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="TransactionType"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[DurationDays]"
+                      cachedDataType="i4"
+                      cachedName="DurationDays"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DurationDays]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DurationDays]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[IsDelayed]"
+                      cachedDataType="i4"
+                      cachedName="IsDelayed"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[IsDelayed]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[IsDelayed]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].Columns[ActualCost]"
+                      cachedDataType="cy"
+                      cachedName="ActualCost"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      dataType="i4"
+                      name="WorkOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      dataType="i4"
+                      name="ScrappedQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      dataType="dbTimeStamp"
+                      name="StartDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      dataType="dbTimeStamp"
+                      name="EndDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      dataType="dbTimeStamp"
+                      name="DueDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      dataType="i2"
+                      name="LocationID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="1"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[UnitCost]"
+                      dataType="cy"
+                      name="UnitCost" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      dataType="cy"
+                      name="ActualCost" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[DurationDays]"
+                      dataType="i4"
+                      name="DurationDays" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input].ExternalColumns[IsDelayed]"
+                      dataType="i4"
+                      name="IsDelayed" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Flat File Destination"
+              localeId="1036"
+              name="Orphaned_FactProduction_Type">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager 1]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[WorkOrderID]"
+                      cachedDataType="i4"
+                      cachedName="WorkOrderID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[WorkOrderID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[ProductID]"
+                      cachedDataType="i4"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[OrderQty]"
+                      cachedDataType="i4"
+                      cachedName="OrderQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[OrderQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[ScrappedQty]"
+                      cachedDataType="i4"
+                      cachedName="ScrappedQty"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ScrappedQty]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[StartDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="StartDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[StartDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[EndDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="EndDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[EndDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[DueDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DueDate"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[DueDate]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[LocationID]"
+                      cachedDataType="i2"
+                      cachedName="LocationID"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[LocationID]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[TransactionType]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="TransactionType"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[TransactionType]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[ActualCost]"
+                      cachedDataType="cy"
+                      cachedName="ActualCost"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      lineageId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output].Columns[ActualCost]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[DateKey]"
+                      cachedDataType="i4"
+                      cachedName="DateKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DateKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DateKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[DurationDays]"
+                      cachedDataType="i4"
+                      cachedName="DurationDays"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DurationDays]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[DurationDays]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[IsDelayed]"
+                      cachedDataType="i4"
+                      cachedName="IsDelayed"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[IsDelayed]"
+                      lineageId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output].Columns[IsDelayed]" />
+                    <inputColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].Columns[ProductKey]"
+                      cachedDataType="i4"
+                      cachedName="ProductKey"
+                      externalMetadataColumnId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ProductKey]"
+                      lineageId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output].Columns[ProductKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[WorkOrderID]"
+                      dataType="i4"
+                      name="WorkOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ProductID]"
+                      dataType="i4"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ScrappedQty]"
+                      dataType="i4"
+                      name="ScrappedQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[StartDate]"
+                      dataType="dbTimeStamp"
+                      name="StartDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[EndDate]"
+                      dataType="dbTimeStamp"
+                      name="EndDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DueDate]"
+                      dataType="dbTimeStamp"
+                      name="DueDate" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[LocationID]"
+                      dataType="i2"
+                      name="LocationID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="1"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ActualCost]"
+                      dataType="cy"
+                      name="ActualCost" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DateKey]"
+                      dataType="i4"
+                      name="DateKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[DurationDays]"
+                      dataType="i4"
+                      name="DurationDays" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[IsDelayed]"
+                      dataType="i4"
+                      name="IsDelayed" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input].ExternalColumns[UnitCost]"
+                      dataType="cy"
+                      name="UnitCost" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Derived Column Output]"
+              endId="Package\DFT_Load_FactProduction\Lookup product.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Load_FactProduction\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup Match Output]"
+              endId="Package\DFT_Load_FactProduction\Lookup transation type.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup Match Output1]"
+              endId="Package\DFT_Load_FactProduction\Lookup location.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup Match Output2]"
+              endId="Package\DFT_Load_FactProduction\OLE DB Destination_fact.Inputs[OLE DB Destination Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output]"
+              endId="Package\DFT_Load_FactProduction\orphaned_factproduction_location.Inputs[Flat File Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup location.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output1]"
+              endId="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type.Inputs[Flat File Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup transation type.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output2]"
+              endId="Package\DFT_Load_FactProduction\orphaned_factproduction_product.Inputs[Flat File Destination Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Load_FactProduction\Lookup product.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Load_FactProduction.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Load_FactProduction\Derived Column.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Load_FactProduction\OLE DB Source_staging.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{07246C78-531F-427C-8DB8-A162C8D40CFD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2016; © 2015 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{97098498-2996-476E-9EE2-E675F363F1AD}"
+          SQLTask:SqlStatementSource="DELETE FROM dbo.FactProduction;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{81FE3364-5DFF-40D0-B9DC-0EDD9B145FC4}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\DFT_Load_FactProduction" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="202,42"
+          Id="Package\DFT_Load_FactProduction"
+          TopLeft="255,196" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Execute SQL Task"
+          TopLeft="189,71" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="270.5,113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="85.5,83"
+              Start="0,0"
+              End="85.5,75.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.5"
+                    Point2="0,41.5"
+                    Point3="4,41.5" />
+                  <mssgle:LineSegment
+                    End="81.5,41.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="81.5,41.5"
+                    Point2="85.5,41.5"
+                    Point3="85.5,45.5" />
+                  <mssgle:LineSegment
+                    End="85.5,75.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Load_FactProduction">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="190,42"
+          Id="Package\DFT_Load_FactProduction\OLE DB Source_staging"
+          TopLeft="311,5" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\DFT_Load_FactProduction\Derived Column"
+          TopLeft="184,89" />
+        <NodeLayout
+          Size="152,42"
+          Id="Package\DFT_Load_FactProduction\Lookup product"
+          TopLeft="576.142857142857,93.2857142857143" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\DFT_Load_FactProduction\OLE DB Destination_fact"
+          TopLeft="492,481" />
+        <NodeLayout
+          Size="239,42"
+          Id="Package\DFT_Load_FactProduction\orphaned_factproduction_product"
+          TopLeft="935.285714285714,106" />
+        <NodeLayout
+          Size="230,42"
+          Id="Package\DFT_Load_FactProduction\Orphaned_FactProduction_Type"
+          TopLeft="59.857142857143,428.285714285714" />
+        <NodeLayout
+          Size="239,42"
+          Id="Package\DFT_Load_FactProduction\orphaned_factproduction_location"
+          TopLeft="922,472" />
+        <NodeLayout
+          Size="153,42"
+          Id="Package\DFT_Load_FactProduction\Lookup location"
+          TopLeft="701.428571428571,242" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\DFT_Load_FactProduction\Lookup transation type"
+          TopLeft="128.142857142857,250.142857142857" />
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[OLE DB Source Output]"
+          TopLeft="406,47">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-145,42"
+              Start="0,0"
+              End="-145,34.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17"
+                    Point2="0,21"
+                    Point3="-4,21" />
+                  <mssgle:LineSegment
+                    End="-141,21" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-141,21"
+                    Point2="-145,21"
+                    Point3="-145,25" />
+                  <mssgle:LineSegment
+                    End="-145,34.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output2]"
+          TopLeft="728.142857142857,114.285714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="207.142857142857,12.7142857142857"
+              Start="0,0"
+              End="199.642857142857,12.7142857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="99.5714285714285,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="99.5714285714285,0"
+                    Point2="103.571428571428,0"
+                    Point3="103.571428571428,4" />
+                  <mssgle:LineSegment
+                    End="103.571428571428,8.71428571428569" />
+                  <mssgle:CubicBezierSegment
+                    Point1="103.571428571428,8.71428571428569"
+                    Point2="103.571428571428,12.7142857142857"
+                    Point3="107.571428571428,12.7142857142857" />
+                  <mssgle:LineSegment
+                    End="199.642857142857,12.7142857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="27.879690290178,-17.609375,151.3834765625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output1]"
+          TopLeft="221.642857142857,292.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-46.785714285714,136.142857142857"
+              Start="0,0"
+              End="-46.785714285714,128.642857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.0714285714285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,64.0714285714285"
+                    Point2="0,68.0714285714285"
+                    Point3="-4,68.0714285714285" />
+                  <mssgle:LineSegment
+                    End="-42.785714285714,68.0714285714285" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-42.785714285714,68.0714285714285"
+                    Point2="-46.785714285714,68.0714285714285"
+                    Point3="-46.785714285714,72.0714285714285" />
+                  <mssgle:LineSegment
+                    End="-46.785714285714,128.642857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-79.199243861607,73.0714285714285,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup No Match Output]"
+          TopLeft="802.095238095238,284">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="239.404761904762,188"
+              Start="0,0"
+              End="239.404761904762,180.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.3673997412678" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,72.3673997412678"
+                    Point2="0,76.3673997412678"
+                    Point3="4,76.3673997412678" />
+                  <mssgle:LineSegment
+                    End="235.404761904762,76.3673997412678" />
+                  <mssgle:CubicBezierSegment
+                    Point1="235.404761904762,76.3673997412678"
+                    Point2="239.404761904762,76.3673997412678"
+                    Point3="239.404761904762,80.3673997412678" />
+                  <mssgle:LineSegment
+                    End="239.404761904762,180.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="63.8959942336312,81.3673997412678,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup Match Output2]"
+          TopLeft="753.761904761904,284">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-164.761904761904,197"
+              Start="0,0"
+              End="-164.761904761904,189.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,76.0232858990945" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,76.0232858990945"
+                    Point2="0,80.0232858990945"
+                    Point3="-4,80.0232858990945" />
+                  <mssgle:LineSegment
+                    End="-160.761904761904,80.0232858990945" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-160.761904761904,80.0232858990945"
+                    Point2="-164.761904761904,80.0232858990945"
+                    Point3="-164.761904761904,84.0232858990945" />
+                  <mssgle:LineSegment
+                    End="-164.761904761904,189.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-130.572339099702,85.0232858990945,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup Match Output1]"
+          TopLeft="315.142857142857,271.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="386.285714285714,-8.142857142857"
+              Start="0,0"
+              End="378.785714285714,-8.142857142857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="189.142857142857,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="189.142857142857,0"
+                    Point2="193.142857142857,0"
+                    Point3="193.142857142857,-4" />
+                  <mssgle:LineSegment
+                    End="193.142857142857,-4.142857142857" />
+                  <mssgle:CubicBezierSegment
+                    Point1="193.142857142857,-4.142857142857"
+                    Point2="193.142857142857,-8.142857142857"
+                    Point3="197.142857142857,-8.142857142857" />
+                  <mssgle:LineSegment
+                    End="378.785714285714,-8.142857142857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="144.951470424107,1,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Lookup Match Output]"
+          TopLeft="652.142857142857,135.285714285714">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-430.5,114.857142857143"
+              Start="0,0"
+              End="-430.5,107.357142857143">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.4285714285713" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,53.4285714285713"
+                    Point2="0,57.4285714285713"
+                    Point3="-4,57.4285714285713" />
+                  <mssgle:LineSegment
+                    End="-426.5,57.4285714285713" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-426.5,57.4285714285713"
+                    Point2="-430.5,57.4285714285713"
+                    Point3="-430.5,61.4285714285713" />
+                  <mssgle:LineSegment
+                    End="-430.5,107.357142857143" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-283.32673828125,62.4285714285713,136.1534765625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Load_FactProduction.Paths[Derived Column Output]"
+          TopLeft="338,112.142857142857">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="238.142857142857,0"
+              Start="0,0"
+              End="230.642857142857,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="230.642857142857,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="90.0754389880952,5,50.4919791666667,9.6025390625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactProduction\OLE DB Source_staging">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactProduction\Lookup product">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimProduct]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactProduction\OLE DB Destination_fact">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactProduction\Lookup location">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimLocation]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Load_FactProduction\Lookup transation type">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[DimTransactionType]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
